@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abyssal Combat - Multiplayer Submarine Game</title>
+    <meta name="description" content="A 2D multiplayer submarine management and PvP combat game." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+      <!-- Main Menu -->
+      <div id="main-menu" class="glass-panel active">
+        <h1 class="game-title">ABYSSAL COMBAT</h1>
+        <div class="menu-content">
+          <button id="btn-create-lobby" class="btn primary">Create Lobby</button>
+          
+          <div class="join-section">
+            <input type="text" id="input-lobby-code" placeholder="Enter Lobby Code" maxlength="4">
+            <button id="btn-join-lobby" class="btn secondary">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lobby Screen -->
+      <div id="lobby-screen" class="glass-panel hidden">
+        <h2>Lobby: <span id="lobby-code-display" class="highlight">----</span></h2>
+        <div class="players-list" id="players-list">
+          <!-- Players will be listed here -->
+        </div>
+        <button id="btn-start-game" class="btn primary hidden">Start Game</button>
+        <button id="btn-leave-lobby" class="btn danger">Leave</button>
+      </div>
+
+      <!-- In-Game HUD -->
+      <div id="hud" class="hidden">
+        <div class="top-bar">
+          <div class="stat-box health-box">
+            <div class="stat-label">HEALTH</div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="health-fill"></div></div>
+          </div>
+          <div class="stat-box coins-box">
+            <div class="stat-label">COINS</div>
+            <div class="stat-value highlight" id="coins-display">0</div>
+          </div>
+          <div class="stat-box depth-box">
+            <div class="stat-label">DEPTH</div>
+            <div class="stat-value" id="depth-display">Level 1</div>
+          </div>
+        </div>
+
+        <!-- Upgrade Shop (Toggleable) -->
+        <div id="upgrade-shop" class="glass-panel hidden">
+          <h3>UPGRADES</h3>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Hull Integrity</span>
+              <span class="upgrade-cost">10 Coins</span>
+            </div>
+            <button class="btn btn-upgrade" data-upgrade="health">Buy</button>
+          </div>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Engine Speed</span>
+              <span class="upgrade-cost">15 Coins</span>
+            </div>
+            <button class="btn btn-upgrade" data-upgrade="speed">Buy</button>
+          </div>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Torpedo Reload</span>
+              <span class="upgrade-cost">20 Coins</span>
+            </div>
+            <button class="btn btn-upgrade" data-type="firerate">Buy (20🪙)</button>
+          </div>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Twin Torpedoes</span>
+              <span class="upgrade-desc">Fire two torpedoes simultaneously</span>
+            </div>
+            <button class="btn btn-upgrade" data-type="twin">Buy (30🪙)</button>
+          </div>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Spread Shot</span>
+              <span class="upgrade-desc">Fire 3 torpedoes in a cone</span>
+            </div>
+            <button class="btn btn-upgrade" data-type="spread">Buy (40🪙)</button>
+          </div>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Depth Charge</span>
+              <span class="upgrade-desc">Lob a slow, high-damage explosive</span>
+            </div>
+            <button class="btn btn-upgrade" data-type="depthcharge">Buy (50🪙)</button>
+          </div>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Sea Mine</span>
+              <span class="upgrade-desc">Drop a stationary trap</span>
+            </div>
+            <button class="btn btn-upgrade" data-type="mine">Buy (50🪙)</button>
+          </div>
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <span class="upgrade-name">Homing Torpedo</span>
+              <span class="upgrade-desc">Torpedos track the nearest enemy</span>
+            </div>
+            <button class="btn btn-upgrade" data-type="homing">Buy (80🪙)</button>
+          </div>
+          <button id="btn-close-shop" class="btn secondary">Close Shop</button>
+        </div>
+        
+        <!-- Shop Toggle Button -->
+        <button id="btn-toggle-shop" class="btn-circular">🛒</button>
+
+        <!-- Minimap -->
+        <div id="minimap-container" class="glass-panel">
+          <canvas id="minimap" width="150" height="150"></canvas>
+        </div>
+      </div>
+      
+      <!-- Death Screen -->
+      <div id="death-screen" class="glass-panel hidden">
+        <h1 class="danger-text">CRITICAL FAILURE</h1>
+        <p>Your submarine has been destroyed.</p>
+        <button id="btn-respawn" class="btn primary">Spectate / Return</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
